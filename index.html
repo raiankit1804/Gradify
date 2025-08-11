@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gradify</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="splash" class="splash-screen">
+    <div class="splash-text">Gradify</div>
+    <div class="splash-subtext">by WebKys</div>
+  </div>
+
+  <canvas id="starCanvas" class="star-canvas"></canvas>
+  <header class="navbar">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Gradify logo" class="logo-img" />
+      <span class="main-title nav-title">Gradify</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="calculator.html">Calculator</a>
+    </nav>
+    <div class="theme-switch" id="themeSwitch">
+      <input type="checkbox" id="toggleTheme" hidden>
+      <label for="toggleTheme" class="switch-label"></label>
+    </div>
+  </header>
+  <main class="centered-content">
+    <div class="glass-card">
+      <img src="logo.png" alt="Gradify logo" class="logo-img" style="width:36px;height:36px;" />
+      <div class="welcome-type" id="welcomeType"></div>
+      <h2 class="main-title">GRADIFY</h2>
+      <p class="subtitle">
+        <span style="font-weight:500;">Enabling students to easily track and evaluate their academic performance.</span>
+      </p>
+      <a href="calculator.html"><button class="main-action">Launch Calculator</button></a>
+    </div>
+  </main>
+  <footer>
+    Gradify by WebKys
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

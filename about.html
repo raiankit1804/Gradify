@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About | Gradify</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="splash" class="splash-screen">
+    <div class="splash-text">Gradify</div>
+    <div class="splash-subtext">by WebKys</div>
+  </div>
+  <canvas id="starCanvas" class="star-canvas"></canvas>
+  <header class="navbar">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Gradify logo" class="logo-img" />
+      <span class="main-title nav-title">Gradify</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="calculator.html">Calculator</a>
+    </nav>
+    <div class="theme-switch" id="themeSwitch" style="margin-left:auto;min-width:40px;display:flex;align-items:center;justify-content:flex-end;">
+      <input type="checkbox" id="toggleTheme" hidden>
+      <label for="toggleTheme" class="switch-label" style="margin-left:0.5em;"></label>
+    </div>
+  </header>
+  <main class="centered-content">
+    <div class="glass-card">
+      <img src="logo.png" alt="Gradify logo" class="logo-img" />
+      <h2 class="main-title">IITM BS Grading</h2>
+      <p class="subtitle">
+      </p>
+      <div style="width:97%;margin-bottom:1em;">
+        <table style="width:99%; margin:auto; color:inherit; font-size:1em;">
+          <tr style="font-weight:600;"><td>Grade</td><td>Points</td><td>Cut-off</td></tr>
+          <tr><td>S</td><td>10</td><td>≥ 90</td></tr>
+          <tr><td>A</td><td>9</td><td>≥ 80</td></tr>
+          <tr><td>B</td><td>8</td><td>≥ 70</td></tr>
+          <tr><td>C</td><td>7</td><td>≥ 60</td></tr>
+          <tr><td>D</td><td>6</td><td>≥ 50</td></tr>
+          <tr><td>E</td><td>4</td><td>≥ 40</td></tr>
+          <tr><td>U/F</td><td>0</td><td>&lt; 40</td></tr>
+        </table>
+      </div>
+      <span style="font-size:0.96em;"><b>CGPA:</b> Σ(Credits × Grade Points) / Σ(Credits)</span>
+    </div>
+  </main>
+  <footer>
+    Gradify by WebKys
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+/* CSS Variables for Light Theme
+ * --accent: Main accent color (cyan)
+ * --accent2: Secondary accent color (purple)
+ * --card-dark: Card background with transparency
+ * --nav-bg: Navigation bar background
+ * --footer-bg: Footer background
+ * --text: Main text color
+ * --bg: Page background color
+ */
+:root {
+  --accent: #33ffe5;
+  --accent2: #a684f9;
+  --card-dark: rgba(255, 255, 255, 0.92);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+  --footer-bg: rgba(255, 255, 255, 0.95);
+  --neon-shadow: 0 0 22px #33ffe599, 0 0 45px #6549f722;
+  --text: #000000;
+  --bg: #f5f5f7;
+}
+
+/* Dark Theme Overrides
+ * These variables are applied when dark theme is active
+ * Adjusts colors and transparencies for dark mode
+ */
+:root.dark {
+  --accent: #33ffe5;
+  --accent2: #a684f9;
+  --text: #ffffff;
+  --bg: #08080e;
+  --nav-bg: rgba(22,24,34,0.96);
+  --card-dark: rgba(22, 24, 34, 0.82);
+  --footer-bg: rgba(22,24,34,0.85);
+}
+
+/* Base Layout and Reset Styles
+ * Sets up the foundational page structure
+ * Removes default margins/padding
+ * Establishes font family and base colors
+ */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Montserrat', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+/* Splash screen */
+.splash-screen {
+  position: fixed;
+  z-index: 50;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw; height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s;
+  padding: 1rem;
+}
+.splash-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  position: relative;
+  margin: 0 auto;
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out 0.2s forwards;
+}
+
+.splash-subtext {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.3rem;
+  color: var(--accent2);
+  margin-top: 1.5rem;
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out 0.7s forwards;
+  display: block;
+}
+
+/* Moving stars canvas */
+.star-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  background: transparent;
+  display: block;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* Navigation Bar
+ * Fixed at top of page with glass morphism effect
+ * Contains: Logo, Navigation Links, and Theme Toggle
+ * Responsive design with mobile breakpoints
+ */
+.navbar {
+  width: 100%;
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--nav-bg);
+  backdrop-filter: blur(13px);
+  border-radius: 0 0 1rem 1rem;
+  margin-bottom: 1.1rem;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+.logo-wrap { 
+  display: flex; 
+  align-items: center; 
+  gap: 1em;
+  min-width: 140px;
+  padding: 4px;
+}
+.logo-img { 
+  width: 40px; 
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px #33ffe577);
+}
+
+.nav-title {
+  font-size: 1.15em !important;
+  margin: 0 !important;
+}
+.nav-links { 
+  display: flex; 
+  gap: 1.5em; 
+  flex-wrap: nowrap;
+  margin: 0 auto;
+}
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.16em 0.7em;
+  border-radius: 9px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-links a:hover {
+  background: linear-gradient(90deg, var(--accent) 60%, var(--accent2) 100%);
+  color: var(--bg);
+}
+
+/* Theme Switch Component
+ * Toggle button for switching between light/dark themes
+ * Uses sliding animation with custom colors
+ * Changes sun/moon icon based on theme
+ */
+.theme-switch {
+  display: flex;
+  align-items: center;
+  margin-left: 20px;
+  padding: 5px;
+  position: relative;
+  z-index: 10;
+}
+.switch-label {
+  width: 33px; height: 18px;
+  background: #222;
+  border-radius: 12px;
+  position: relative;
+  display: block;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #32325155;
+  transition: background 0.23s;
+}
+.switch-label::after {
+  content: "";
+  width: 14.5px; height: 14.5px;
+  background: #ffc700;
+  position: absolute; left: 2px; top: 1.5px;
+  border-radius: 50%;
+  transition: left 0.21s, background 0.21s;
+  box-shadow: 0 0 9px #ffea80;
+}
+input#toggleTheme:checked + .switch-label {
+  background: #3941c3;
+}
+input#toggleTheme:checked + .switch-label::after {
+  left: 15px; background: #7afafe; box-shadow: 0 0 14px #25faff;
+}
+
+/* Main Content Area and Glass Card
+ * Centered container with glass morphism effect
+ * Contains main content and forms
+ * Hover effects and transitions for interactivity
+ */
+.centered-content {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2rem 0;
+}
+.glass-card {
+  background: var(--card-dark);
+  border: 2px solid #33ffe5cc;
+  border-radius: 1.5rem;
+  padding: 2rem 1.3rem 1.7rem 1.3rem;
+  backdrop-filter: blur(10px);
+  will-change: transform;
+  display: flex; flex-direction: column; align-items: center;
+  margin: auto;
+  max-width: 98vw;
+  width: 350px;
+  position: relative;
+  z-index: 1;
+}
+.glass-card:hover, .glass-card:focus-within {
+  box-shadow: 0 0 50px 10px #33ffe599, 0 0 85px #7b5cff33;
+  border-color: #7b5cff;
+}
+.main-title {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(100deg,#33ffe5 15%, #a684f9 85%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 2px 24px #83ecff44;
+}
+.welcome-type {
+  font-size: 1.11em;
+  color: #33ffe5;
+  font-family: 'Inter', 'Montserrat', sans-serif;
+  font-weight: 700;
+  margin: 0.68em 0 0.9em 0;
+  min-height: 2.2em;
+  text-align: center;
+  text-shadow: 0 2px 12px #33ffe5a0, 0 1px 6px #a684f9aa;
+  letter-spacing: 0.01em;
+  white-space: pre;
+}
+.subtitle {
+  font-size: 1.03rem;
+  color: #dfdfed;
+  margin-bottom: 1.3rem;
+  text-align: center;
+}
+
+/* Form Elements and Buttons
+ * Gradient buttons with hover effects
+ * Input fields with focus states
+ * Custom styled form elements
+ * Consistent spacing and animations
+ */
+.main-action, button, input[type=submit] {
+  outline: none;
+  border: none;
+  width: 94%;
+  font-size: 1.03rem;
+  font-weight: 600;
+  background: linear-gradient(90deg,#33ffe5 10%,#a684f9 90%);
+  color: #060b12;
+  padding: 0.86rem 1.34rem;
+  border-radius: 10px;
+  margin-top: 0.4rem;
+  cursor: pointer;
+  box-shadow: 0 0 10px #33ffe5aa;
+  letter-spacing: 0.01em;
+  transition: box-shadow 0.18s;
+}
+.main-action:hover, button:hover, input[type=submit]:hover {
+  box-shadow: 0 0 20px #7b5cffbb;
+  color: #fff;
+}
+.glass-card form {
+  width: 99%; margin: 0 auto; padding-top: 0.2em;
+  display: flex; flex-direction: column; gap: 0.58rem;
+}
+.glass-card label {
+  text-align: left; font-size: 1rem; color: var(--text); font-weight: 500;
+}
+.glass-card input, .glass-card select {
+  border-radius: 8px;
+  border: none;
+  padding: 0.49rem 0.7rem;
+  font-size: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 0.01em; outline: none;
+}
+.glass-card input:focus {
+  background: var(--card-dark); 
+  color: var(--text);
+  border: 1px solid var(--accent);
+}
+.result-card {
+  width: 97%; background: linear-gradient(94deg,#33ffe555 0%,#a684f966 70%);
+  border-radius: 13px; margin: 1.1rem auto 0 auto;
+  padding: 1.15rem 1em;
+  color: #162a2a; text-align: center; font-size: 1.09rem;
+  border: 1.4px solid #7afafe;
+  box-shadow: 0 2px 18px #33ffe533;
+}
+
+footer {
+  width: 100%;
+  text-align: center;
+  color: #33ffe5;
+  font-size: 1.09rem;
+  letter-spacing: 0.013em;
+  padding: 1rem 0 0.7rem 0;
+  background: var(--footer-bg);
+  backdrop-filter: blur(13px) saturate(1.12);
+  border-radius: 1rem 1rem 0 0;
+  flex-shrink: 0;
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsive Design - Tablet and Mobile
+ * Adjusts layout for screens smaller than 650px
+ * Reorganizes navigation for better mobile experience
+ * Adjusts card sizes and padding
+ */
+@media (max-width: 650px) {
+  .glass-card { width: 90vw; max-width: 370px; padding: 1.4rem 0.7rem; }
+  .navbar { 
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  .logo-wrap {
+    width: 100%;
+    justify-content: center;
+  }
+  .nav-links { 
+    width: 100%;
+    justify-content: center;
+    gap: 1.2rem;
+  }
+  .theme-switch {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    margin: 0;
+  }
+}
+@media (max-width: 410px) {
+  .glass-card { padding: 1rem 0.18rem;}
+}
+/* Animations
+ * Includes typing effect, cursor blink, and fade in
+ * Used for splash screen and content transitions
+ */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-right-color: transparent }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97);}
+  to   { opacity: 1; transform: scale(1);}
+}
