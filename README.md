@@ -25,4 +25,4 @@ Just open `index.html` in your browser.
 - `about.html`: about the project
 
 ---
-Made by [Ankit Rai](https://github.com/raiankit1804)
+Made by [Ankit Rai](https://github.com/raiankit1804) · [raiankit9621@gmail.com](mailto:raiankit9621@gmail.com)
